@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   style.css — จุดรวม CSS ของทั้งโปรเจกต์
+   แก้สไตล์ของหน้าไหน ให้เปิดไฟล์ใน ./styles/ ตามชื่อด้านล่าง
+   ⚠ ลำดับ import สำคัญ (cascade) — ห้ามสลับลำดับ
+   ========================================================= */
+
+/* 1) Base */
+@import './styles/01-base.css';
+
+/* 2) Pages & layouts */
+@import './styles/02-landing.css';
+@import './styles/03-workspace-layout.css';
+
+/* 3) Dashboard / routes / profile */
+@import './styles/04-dashboard-legacy.css';
+@import './styles/05-routes-login.css';
+@import './styles/06-dashboard.css';
+@import './styles/07-profile.css';
+
+/* 4) Workspace header */
+@import './styles/08-header-base.css';
+@import './styles/09-header-filters.css';
+@import './styles/10-header-actions.css';
+
+/* 5) Help & Support */
+@import './styles/11-help-support.css';
+
+/* 6) Header final override (ต้องอยู่หลัง header + help) */
+@import './styles/12-header-override.css';
+
+/* 7) About */
+@import './styles/13-about.css';
+
+@import './styles/14-positions.css';
+@import './styles/15-reports.css';
+@import './styles/16-candidates.css';
+@import './styles/17-typography.css';

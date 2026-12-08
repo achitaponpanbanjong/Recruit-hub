@@ -1,0 +1,206 @@
+/* =========================================================
+   ฟอนต์ทั้งระบบ: Inter (อังกฤษ/ตัวเลข) + Sarabun (ไทย)
+   ยกเว้นคำว่า RecruiteHUB / RecruitHUB มุมซ้ายบนสุด คงเดิม (Instrument Serif)
+   import ท้ายสุดใน style.css
+   ========================================================= */
+:root {
+  --font-display: Inter, Sarabun, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: Inter, Sarabun, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body, button, input, select, textarea { font-family: var(--font-body); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-body); }
+
+/* หัวข้อใหญ่ที่เดิมเป็น serif น้ำหนัก 400 → ใช้ตัวหนาแทน */
+h1,
+.login-modal h2,
+.login-page-card h1,
+.panel h2,
+.route-heading h1,
+.stat-card strong,
+.about-hero h1 em {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+h1 em { font-style: normal; }
+
+/* ===== แบรนด์มุมซ้ายบน: [โลโก้] RecruitHUB (ฟอนต์เดียวกับข้อความอื่น) ===== */
+.brand,
+.workspace-brand,
+.dash-brand {
+  font-family: var(--font-body);
+}
+header.dash-nav .dash-brand {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.dash-brand-logo {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+
+/* หน้าแรก: [โลโก้] RecruitHUB */
+.brand.brand-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.brand-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+  border-radius: 6px;
+}
+@media (max-width: 520px) {
+  header.dash-nav .dash-brand { font-size: 16px; gap: 8px; }
+  .dash-brand-logo { height: 24px; }
+  .brand.brand-button { font-size: 18px; gap: 8px; }
+  .brand-logo { height: 26px; }
+}
+
+/* หน้าแรก: แถบหัวกว้างเกือบเต็มจอ ชิดซ้ายขวาแบบเว้นขอบพอดี (ปรับ 4vw / 64px ได้) */
+.nav {
+  max-width: none;
+  padding-left: clamp(24px, 4vw, 64px);
+  padding-right: clamp(24px, 4vw, 64px);
+}
+
+/* ===== หน้าแรก: วิดีโอพื้นหลัง (เบลอ + ตำแหน่งภาพ) ===== */
+.video-bg {
+  filter: blur(2px);            /* ความเบลอ: 0 = คม */
+  transform: scale(1.06);       /* กันขอบขาวเมื่อเบลอ */
+  object-fit: cover;
+  object-position: 40% 65%;     /* ยิ่งตัวเลขที่สองมาก ภาพยิ่งเขยิบขึ้น (0% = เห็นส่วนบน, 100% = เห็นส่วนล่าง) */
+}
+
+/* ชั้นสีเข้มทับวิดีโอ ให้ตัวอักษรขาวอ่านชัดแม้คลิปสว่าง */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 18, 40, .55) 0%, rgba(10, 18, 40, .38) 45%, rgba(10, 18, 40, .55) 100%);
+}
+.nav, .hero { z-index: 10; }
+
+/* ตัวอักษรบนหน้าแรกให้ชัดขึ้น */
+.nav .brand { color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .45); }
+.nav .nav-link { color: rgba(255, 255, 255, .92); font-weight: 500; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.nav .nav-link:hover { color: #fff; }
+.nav .support, .hero-cta {
+  color: #fff;
+  background: rgba(10, 18, 40, .38);
+  border: 1px solid rgba(255, 255, 255, .55);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .4);
+}
+.hero h1 { color: #fff; text-shadow: 0 2px 22px rgba(0, 0, 0, .45); }
+.hero h1 em { color: #e5e9f0; }
+.hero .subcopy { color: rgba(255, 255, 255, .95); text-shadow: 0 1px 12px rgba(0, 0, 0, .55); }
+
+/* Login: หน้าตาเดียวกับ Help & Support + เรืองแสงเบาๆ ตอนเมาส์โดน */
+.hero-cta {
+  color: #fff;
+  background: rgba(10, 18, 40, .38);
+  border: 1px solid rgba(255, 255, 255, .55);
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.hero-cta:hover {
+  background: rgba(10, 18, 40, .5);
+  border-color: rgba(255, 255, 255, .9);
+  box-shadow: 0 0 12px rgba(255, 255, 255, .35);
+}
+/* ===== แถบ "กำลังโหลดข้อมูล…" — ใช้ร่วมกันทุกหน้า (component LoadingBanner) ===== */
+.rh-loading{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 16px;border:1px solid #f7c4b6;border-radius:12px;background:#fff2ee;color:#a8381c;font-size:13px;font-weight:600}
+.rh-spinner{flex:none;display:inline-block;width:16px;height:16px;border:2px solid #f7c4b6;border-top-color:#f4512a;border-radius:50%;animation:rh-spin .8s linear infinite}
+@keyframes rh-spin{to{transform:rotate(360deg)}}
+.dashboard-ref-main>.rh-loading{position:static;margin:0 0 14px}
+.hs-main>.rh-loading{margin:12px 0}
+/* โหลดตอนเข้าระบบ (ProtectedRoute) ใช้แถบเดียวกับทุกหน้า */
+.session-loading{display:block;min-height:100vh;padding:44px max(32px,4vw);background:#f6f8fb;letter-spacing:0;font:400 13.5px Inter,Sarabun,sans-serif}
+.session-loading .rh-loading{margin:0}
+
+/* ===== แถบเมนูด้านบน: ไม่ให้ล้นจอ (ย่อลำดับขั้นตามความกว้างหน้าจอ) ===== */
+header.dash-nav{min-width:0}
+header.dash-nav .dash-links{flex:0 1 auto;min-width:0}
+header.dash-nav .dash-actions{flex:1 1 0;min-width:0;justify-content:flex-end}
+header.dash-nav .dash-filter-wrap{flex:0 1 auto;min-width:0}
+header.dash-nav .dash-date,header.dash-nav .dash-filter{min-width:0;max-width:100%}
+header.dash-nav .dash-date>span:not(.dash-chevron),header.dash-nav .dash-filter>span:not(.dash-chevron){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header.dash-nav .dash-reset,header.dash-nav .dash-help,header.dash-nav .dash-brand,header.dash-nav .nb-wrap,header.dash-nav .profile-menu-wrap{flex:none}
+@media (max-width:1600px){
+  header.dash-nav{padding-left:16px;padding-right:16px;gap:12px}
+  header.dash-nav .dash-actions{gap:8px}
+  header.dash-nav .dash-links{gap:2px}
+  header.dash-nav .dash-links a{padding-left:12px;padding-right:12px}
+  header.dash-nav .dash-date,header.dash-nav .dash-filter{max-width:190px;padding:0 10px}
+}
+@media (max-width:1450px){
+  header.dash-nav .dash-help span:last-child{display:none}
+  header.dash-nav .dash-help{min-width:0;width:38px;padding:0;justify-content:center}
+  header.dash-nav .dash-date,header.dash-nav .dash-filter{max-width:150px}
+  header.dash-nav .dash-reset{padding:0 10px}
+}
+@media (max-width:1250px){
+  header.dash-nav .dash-brand>span{display:none}
+  header.dash-nav .dash-filter{max-width:110px}
+  header.dash-nav .dash-date{max-width:165px}
+  header.dash-nav .dash-date svg:first-child{display:none}
+  header.dash-nav .dash-links a{padding-left:9px;padding-right:9px;font-size:13px}
+}
+@media (max-width:1050px){
+  header.dash-nav .dash-links{display:none}
+}
+
+/* ===== Help & Support: ตอบกลับ / ประกาศระบบ ===== */
+.hs-reply textarea{width:100%}
+.hs-ann-body{white-space:pre-wrap}
+.hs-ann-by{margin:10px 0 0;font-size:12px;color:#7a8ba3}
+.hs-history.hs-ann{margin-top:12px}
+.hs-history.hs-ann .hs-btn{white-space:nowrap}
+
+/* ===== Stepper คำขอ: เส้นเชื่อมอยู่ระหว่างจุดเท่านั้น ไม่ทับวงกลม ===== */
+.hs-steps li::before{top:11.5px;right:calc(50% + 13px);width:calc(100% - 26px)}
+
+/* ---- เพิ่มสาขาเข้า Ref (Superadmin) ---- */
+.hs-refadd{margin-bottom:12px}
+.hs-ref-hint{margin:0 0 10px;font-size:12.5px;color:#6b7280}
+.hs-ref-ok{margin:0;color:#15803d;font-weight:600}
+.hs-ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.hs-ref-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4b5563;font-weight:600}
+.hs-ref-grid input{padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:14px;font-weight:400;color:#111827}
+.hs-ref-grid input:focus{outline:2px solid #fdba74;border-color:#f97316}
+@media(max-width:560px){.hs-ref-grid{grid-template-columns:1fr}}
+
+/* Position Performance: เพิ่มคอลัมน์ Target */
+.ref-position .position-head,.ref-position .position-item{grid-template-columns:minmax(0,1fr) 72px 52px 76px 64px;gap:6px}
+.ref-position .position-head{font-size:10.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.ref-position .position-head span:nth-child(n+2),.ref-position .position-item>span,.ref-position .position-item>strong{text-align:right}
+
+/* ---- ประกาศ: เลือกผู้รับ ---- */
+.hs-rcv{margin-top:14px}
+.hs-rcv-mode{display:inline-flex;gap:6px;margin-top:6px}
+.hs-rcv-mode button{padding:7px 14px;border:1px solid #d1d5db;border-radius:999px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:#405674}
+.hs-rcv-mode button.on{background:#fff1ec;border-color:#f4512a;color:#c8401c;font-weight:700}
+.hs-rcv-box{margin-top:10px;border:1px solid #e5e9f0;border-radius:12px;padding:10px;background:#fafbfd}
+.hs-rcv-tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.hs-rcv-tools input{flex:1 1 180px;padding:7px 10px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:13px}
+.hs-rcv-tools button{padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font:inherit;font-size:12px;cursor:pointer;color:#405674}
+.hs-rcv-list{max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.hs-rcv-list label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.hs-rcv-list label:hover{background:#f1f4f9}
+.hs-rcv-list span{display:flex;flex-direction:column;line-height:1.3}
+.hs-rcv-list em{font-style:normal;font-size:11.5px;color:#93a2b8}
+.hs-rcv small{display:block;margin-top:6px;color:#6b7280}

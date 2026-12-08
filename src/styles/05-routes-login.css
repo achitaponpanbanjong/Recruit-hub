@@ -1,0 +1,39 @@
+/* =========================================================
+   REAL URL ROUTING & LOGIN PAGE
+   route-content, login-page-card, ปุ่ม logout
+   ========================================================= */
+
+/* Real URL routing */
+.dash-nav{gap:22px}
+.dash-logout-visible{flex:0 0 auto;color:#fff!important;border:1px solid rgba(255,255,255,.7)!important;background:rgba(255,255,255,.05)!important;border-radius:22px!important;height:38px!important;padding:0 18px!important;font:12px Inter,sans-serif!important;box-shadow:0 0 18px rgba(255,255,255,.08);cursor:pointer}
+.dash-logout-visible:hover{background:rgba(255,255,255,.1)!important;transform:translateY(-1px)}
+.dash-links a{text-decoration:none;display:flex;align-items:center}
+.workspace-route{min-height:100vh;background:#f5f3ee;color:#171717}
+.simple-route{min-height:100vh}
+.route-content{padding:54px 5vw 80px}
+.route-heading{margin-bottom:28px}
+.route-heading .panel-kicker{display:block;margin-bottom:8px}
+.route-heading h1{font-family:var(--font-display);font-size:clamp(52px,7vw,88px);line-height:.95;font-weight:400;letter-spacing:-2px;margin:0 0 14px;color:#171717}
+.route-heading p{max-width:620px;color:#777;font-size:14px;line-height:1.7;margin:0}
+.simple-route .dash-nav{background:#0b1022;color:#fff}
+.simple-route .panel{background:#fff;border:1px solid #e5e0d8;box-shadow:0 12px 35px rgba(20,20,20,.06)}
+.simple-route .panel h2{color:#171717}
+.simple-route .panel-kicker{color:#8b6759}
+.simple-route .table-panel{overflow:auto}
+.simple-route table{color:#252525}
+.simple-route th{color:#555}
+.simple-route td{border-bottom-color:#eee}
+.info-panel{max-width:850px;padding:38px}
+.info-panel p{max-width:650px;color:#666;line-height:1.8}
+.help-list{display:grid;gap:10px;margin-top:22px}
+.help-list div{padding:15px 17px;border:1px solid #e8e2da;border-radius:10px;background:#faf9f6}
+.login-page{min-height:100vh;position:relative;display:grid;place-items:center;overflow:hidden;background:#071021}
+.login-page-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.login-page-bg{position:absolute;inset:0;background:linear-gradient(115deg,rgba(4,10,26,.86),rgba(8,17,39,.48));opacity:1;z-index:1;pointer-events:none}
+.login-page-card,.login-back{z-index:2}
+.login-back{position:absolute;z-index:2;left:28px;top:24px;border:0;background:none;color:#fff;font:12px Inter,sans-serif;cursor:pointer}
+.login-page-card{z-index:2}
+.login-page-card h1{font-family:var(--font-display);font-size:54px;line-height:1;font-weight:400;letter-spacing:-1px;color:#171717;margin:8px 0}
+@media(max-width:1050px){.dash-actions .dash-date{display:none}}
+@media(max-width:700px){.dash-logout-visible{font-size:10px!important;padding:0 12px!important}.dash-nav{padding:0 12px}.route-content{padding:42px 20px 60px}.login-back{left:18px;top:18px}}
+

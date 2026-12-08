@@ -1,0 +1,63 @@
+/* Positions page — scoped to .pos-page; header comes from WorkspaceNav */
+.pos-page { background: #f8fafc; color: #1e293b; font-family: Inter, Sarabun, system-ui, sans-serif; }
+.pos-main { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 32px 0 48px; display: flex; flex-direction: column; gap: 24px; }
+.pos-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; box-shadow: 0 1px 3px rgba(15,23,42,.05); padding: 40px; }
+.pos-pick { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: flex-end; margin-bottom: 20px; }
+.pos-pick label { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; font-size: 12px; color: #64748b; font-weight: 600; }
+.pos-pick select { appearance: none; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; padding: 6px 28px 6px 12px; font: 700 12px Inter, Sarabun, sans-serif; color: #1e293b; cursor: pointer; }
+.pos-pick label svg { position: absolute; right: 18px; pointer-events: none; color: #475569; }
+.pos-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font: 600 13px Inter, Sarabun, sans-serif; cursor: pointer; white-space: nowrap; }
+.pos-btn.dark { background: #0f172a; color: #fff; border: 0; }
+.pos-btn.dark:hover { background: #1e293b; }
+.pos-btn.danger { background: #fff; color: #e11d48; border: 1px solid #fecdd3; }
+.pos-btn.danger:hover { background: #fff1f2; }
+.pos-title { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.pos-title h1 { margin: 0; font: 800 clamp(30px, 4.5vw, 48px)/1.1 Inter, Sarabun, system-ui, sans-serif; letter-spacing: -.03em; text-transform: uppercase; color: #0f172a; }
+.pos-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid #e2e8f0; background: #f8fafc; color: #64748b; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.pos-tag i, .pos-status i { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+.pos-tag.open { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+.pos-tag.open i, .pos-status i.open { background: #10b981; }
+.pos-sub { margin: 14px 0 0; font-size: 17px; color: #64748b; }
+.pos-sub b { margin: 0 8px; color: #cbd5e1; font-weight: 400; }
+.pos-kicker { margin: 0 0 20px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #64748b; }
+.pos-sep { margin-top: 40px; padding-top: 28px; border-top: 1px solid #f1f5f9; }
+.pos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pos-stat { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid #f1f5f9; border-radius: 16px; background: rgba(248,250,252,.7); }
+.pos-ico { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; color: #475569; }
+.pos-stat small, .pos-status small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; }
+.pos-stat strong, .pos-status strong { font-size: 16px; font-weight: 700; color: #1e293b; }
+.pos-status { margin-top: 16px; padding: 18px 22px; border: 1px solid #f1f5f9; border-radius: 16px; background: rgba(248,250,252,.5); }
+.pos-status strong { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.pos-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.pos-block h3 { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: #0f172a; }
+.pos-block p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; color: #64748b; }
+.pos-block ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; font-size: 14px; color: #334155; }
+.pos-empty { color: #94a3b8; font-size: 14px; }
+.pos-skills-title { margin: 36px 0 14px; padding-top: 24px; border-top: 1px solid #f1f5f9; font-size: 16px; font-weight: 700; }
+.pos-skills { display: flex; flex-wrap: wrap; gap: 12px; }
+.pos-skills span { padding: 9px 18px; border: 1px solid #e2e8f0; border-radius: 999px; background: #f8fafc; font-size: 14px; font-weight: 600; }
+.pos-actions { margin-top: 36px; padding-top: 28px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+@media (max-width: 900px) { .pos-card { padding: 24px; } .pos-grid, .pos-cols { grid-template-columns: 1fr; } }
+.pos-msg { padding: 14px 18px; border-radius: 12px; background: #fff; border: 1px solid #e2e8f0; color: #64748b; font-size: 14px; }
+.pos-msg.err { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
+.pos-btn:not(.dark):not(.danger) { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+.pos-btn:disabled { opacity: .6; cursor: default; }
+.pos-modal { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.45); display: grid; place-items: start center; overflow-y: auto; padding: 32px 16px; }
+.pos-form { width: min(760px, 100%); background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 20px 50px rgba(15,23,42,.25); }
+.pos-form h2 { margin: 0 0 18px; font-size: 20px; }
+.pos-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pos-form-grid .wide { grid-column: 1 / -1; }
+.pos-form label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: #64748b; }
+.pos-form input, .pos-form textarea { border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font: 400 14px Inter, Sarabun, sans-serif; color: #1e293b; }
+.pos-form input:disabled { background: #f1f5f9; }
+.pos-form .pos-actions { margin-top: 22px; padding-top: 18px; border-top: 1px solid #f1f5f9; }
+@media (max-width: 900px) { .pos-form-grid { grid-template-columns: 1fr; } }
+
+/* ป๊อปอัพเพิ่ม/แก้ตำแหน่ง: พอดีจอ เลื่อนเฉพาะส่วนฟอร์ม หัวและปุ่มคงที่ (อยู่เหนือ header) */
+.pos-modal { z-index: 10040; place-items: center; padding: 16px; overflow: hidden; }
+.pos-form { display: flex; flex-direction: column; max-height: calc(100vh - 32px); padding: 0; overflow: hidden; }
+.pos-form h2 { margin: 0; padding: 20px 28px 14px; border-bottom: 1px solid #f1f5f9; }
+.pos-form-grid { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 28px; gap: 12px 14px; }
+.pos-form .pos-actions { margin: 0; padding: 14px 28px; justify-content: flex-end; }
+.pos-form textarea { resize: vertical; min-height: 64px; }
+@media (max-width: 900px) { .pos-form h2, .pos-form-grid, .pos-form .pos-actions { padding-left: 18px; padding-right: 18px; } }

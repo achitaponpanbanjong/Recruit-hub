@@ -1,0 +1,652 @@
+
+.about-page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #172033;
+  font-family: Inter, Sarabun, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.about-main {
+  width: min(1152px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ---- shared card shell ---- */
+
+.about-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 20px;
+  box-shadow:
+    0 10px 30px -5px rgba(0, 0, 0, 0.06),
+    0 4px 12px -2px rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(15, 23, 42, 0.03);
+  padding: 40px;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.about-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 40px -10px rgba(224, 90, 56, 0.14),
+    0 10px 22px -8px rgba(15, 23, 42, 0.10),
+    0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+.about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fff1ea;
+  border: 1px solid #f6d3c1;
+  color: #e05a38;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: translate(20px, 30px);
+}
+
+/* eyebrow + heading + paragraph, reused above the workflow
+   timeline and above the 3-step "how to use" section — grey
+   eyebrow here (not the orange pill badge used in hero/update) */
+
+.about-heading {
+  max-width: 640px;
+  margin-bottom: 26px;
+}
+.about-heading.centered {
+  max-width: 620px;
+  margin: 10px auto 40px;
+  text-align: center;
+  transform: translateX(30px);
+}
+.about-heading > span {
+  display: block;
+  margin-bottom: 9px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.about-heading h2,
+.about-heading h3 {
+  margin: 0 0 8px;
+  color: #172033;
+  font-size: clamp(21px, 2.4vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.about-heading h2 b,
+.about-heading h3 b {
+  color: #e05a38;
+  font-weight: 800;
+}
+.about-heading p {
+  margin: 0;
+  color: #738096;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ---- hero ---- */
+
+.about-hero {
+  padding: 40px 42px;
+}
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: stretch;
+  gap: 30px;
+  padding-top: 15px;
+}
+.about-hero h1 {
+  margin: 0;
+  color: #172033;
+  font-size: clamp(32px, 3.6vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  transform: translate(20px, 50px);
+}
+.about-hero h1 em {
+  font-family: var(--font-display, Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #e05a38;
+  transform: translate(20px, 50px);
+}
+.about-hero p {
+  max-width: 460px;
+  margin: 16px 0 0;
+  color: #738096;
+  font-size: 13.5px;
+  line-height: 1.75;
+  transform: translate(20px, 50px);
+}
+.about-image-wrap {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  height: 100%;
+}
+.about-image {
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #edf0f3;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+
+}
+.about-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+.about-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- workflow timeline ---- */
+
+.workflow { padding: 40px; }
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 760px;
+  margin: 0 auto;
+}
+/* solid spine fading from brand orange at the top to pale slate at the
+   bottom, running behind every stage node */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 26px;
+  bottom: 26px;
+  width: 3px;
+  background: linear-gradient(180deg, #e05a38 0%, #f8d1c9 85%, #e2e8f0 100%);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  z-index: 0;
+}
+
+.timeline-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 190px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+}
+
+.timeline-row .desc {
+  color: #45536b;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: right;
+  padding-right: 4px;
+}
+
+.timeline-row .stage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  margin: 0 auto;
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #e05a38;
+  border-radius: 12px;
+  color: #172033;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow:
+    0 8px 18px -8px rgba(15, 23, 42, 0.18),
+    0 2px 5px rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.timeline-row .stage:hover {
+  transform: translateY(-2px);
+  border-color: #c13a22;
+  box-shadow:
+    0 14px 28px -8px rgba(224, 90, 56, 0.22),
+    0 5px 12px -5px rgba(15, 23, 42, 0.12);
+}
+.timeline-row .stage svg {
+  color: #e05a38;
+  flex-shrink: 0;
+}
+
+.timeline-row .branches {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-left: 4px;
+}
+
+/* single unstyled caption ("ส่งลิงก์ห้องประชุม...") for stages with only
+   one plain follow-up note and no branching outcome */
+.timeline-row .branches i {
+  font-style: italic;
+  color: #94a3b8;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* branch chip — dashed pill that can contain several colour-coded
+   keyword segments chained by ➔, e.g. "No Show ➔ Rejected" */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  box-shadow: 0 3px 9px -4px rgba(15, 23, 42, 0.12);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chip:hover {
+  border-color: #e05a38;
+  background: #ffffff;
+  color: #c94a2a;
+  box-shadow: 0 4px 12px -2px rgba(224, 90, 56, 0.15);
+  transform: translateY(-1px);
+}
+.chip-plain { color: inherit; }
+.chip-arrow { color: #94a3b8; margin: 0 1px; font-size: 10.5px; }
+.chip-kw { font-weight: 700; }
+.chip-kw.tone-amber { color: #b45309; }
+.chip-kw.tone-rose { color: #c2492f; }
+.chip-kw.tone-emerald { color: #0f766e; }
+.chip-badge {
+  display: inline-block;
+  background: rgba(203, 213, 225, 0.55);
+  color: #172033;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+
+/* ---- tactile workflow branch chips ---- */
+/* รองรับทั้ง markup เดิม (.branch-chip) และ markup React (.chip) */
+.about-page .branch-chip,
+.about-page .chip {
+  box-shadow:
+    0 5px 12px -5px rgba(15, 23, 42, 0.16),
+    0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.about-page .branch-chip:hover,
+.about-page .chip:hover {
+  box-shadow:
+    0 9px 18px -6px rgba(224, 90, 56, 0.20),
+    0 3px 7px rgba(15, 23, 42, 0.08);
+}
+
+/* pastel branch tones — each chip remains visually separate */
+.about-page .branch-chip:nth-child(1),
+.about-page .chip:nth-child(1) {
+  background: #fffaf0;
+  border-color: #f2d9a6;
+}
+.about-page .branch-chip:nth-child(2),
+.about-page .chip:nth-child(2) {
+  background: #fff5f5;
+  border-color: #f3c6c6;
+}
+.about-page .branch-chip:nth-child(3),
+.about-page .chip:nth-child(3) {
+  background: #f0fbf8;
+  border-color: #bfe3d8;
+}
+
+/* Workflow rows feel like individual tactile nodes */
+.timeline-row {
+  border-radius: 16px;
+  transition: transform 0.22s ease;
+}
+.timeline-row:hover {
+  transform: translateY(-1px);
+}
+
+/* ---- how to use / 3 steps ---- */
+
+.how { padding: 6px 4px 0; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.steps article {
+  background: #ffffff;
+  border: 1px solid #e9edf2;
+  border-radius: 16px;
+  padding: 24px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow:
+    0 12px 28px -6px rgba(15, 23, 42, 0.10),
+    0 5px 12px -4px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+}
+.steps article:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 18px 38px -8px rgba(15, 23, 42, 0.15),
+    0 7px 16px -6px rgba(224, 90, 56, 0.12);
+}
+.steps strong {
+  display: block;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #e05a38 0%, #e86f4c 55%, #f09a67 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #e05a38; /* fallback for browsers without background-clip:text */
+}
+.steps h4 {
+  margin: 0 0 8px;
+  color: #172033;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.steps p {
+  margin: 0;
+  color: #8792a3;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* ---- keep data updated ---- */
+
+.update {
+  padding: 38px 30px;
+  text-align: center;
+}
+.update h3 {
+  margin: 12px 0 8px;
+  color: #172033;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.update p {
+  max-width: 480px;
+  margin: 0 auto 20px;
+  color: #738096;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.update button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #e05a38;
+  color: #ffffff;
+  padding: 12px 24px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 12px 24px -5px rgba(224, 90, 56, 0.42),
+    0 0 0 1px rgba(224, 90, 56, 0.08),
+    0 0 24px rgba(224, 90, 56, 0.12);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.update button:hover {
+  background: #cf4f2e;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow:
+    0 16px 30px -5px rgba(224, 90, 56, 0.50),
+    0 0 30px rgba(224, 90, 56, 0.18);
+}
+
+/* ---- footer ---- */
+
+.about-page > footer {
+  text-align: center;
+  color: #9aa5b5;
+  font-size: 11px;
+  padding: 8px 0 34px;
+}
+
+/* ---- add-candidate modal ---- */
+
+.about-page .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(3px);
+}
+.about-page .modal-box {
+  width: min(420px, 100%);
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.22);
+  padding: 26px;
+}
+.about-page .modal-box h4 {
+  margin: 0 0 18px;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 800;
+}
+.about-page .modal-box input,
+.about-page .modal-box select {
+  width: 100%;
+  border: 1px solid #dfe4eb;
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+  font: inherit;
+  font-size: 12.5px;
+  color: #25324a;
+  outline: none;
+  box-sizing: border-box;
+  background: #fff;
+}
+.about-page .modal-box input:focus,
+.about-page .modal-box select:focus {
+  border-color: #e05a38;
+  box-shadow: 0 0 0 3px rgba(224, 90, 56, 0.1);
+}
+.about-page .modal-box > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 6px;
+}
+.about-page .modal-box button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.about-page .modal-box button:first-child {
+  background: #f1f3f6;
+  color: #475467;
+}
+.about-page .modal-box button.save {
+  background: #e05a38;
+  color: #ffffff;
+}
+.about-page .modal-box button.save:hover {
+  background: #cf4f2e;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .about-hero-grid { grid-template-columns: 1fr; }
+  .about-image-wrap { order: -1; }
+  .steps { grid-template-columns: 1fr; }
+  .timeline-row { grid-template-columns: 1fr; gap: 10px; text-align: center; }
+  .timeline-row .desc { text-align: center; padding-right: 0; }
+  .timeline-row .branches { align-items: center; padding-left: 0; }
+  .timeline::before { display: none; }
+  .about-card, .workflow { padding: 26px 22px; }
+}
+
+@media (max-width: 560px) {
+  .about-main { width: calc(100% - 32px); padding: 24px 0 24px; gap: 32px; }
+  .about-hero { padding: 26px 20px; }
+}
+/* =========================================================
+   ABOUT PAGE — FINAL FONT / REFERENCE POLISH
+   Scoped only to About page
+   ========================================================= */
+
+.about-page {
+  font-family: Inter, Inter, "Sarabun", sans-serif;
+}
+
+/* Thai content */
+.about-page p,
+.about-page .desc,
+.about-page .branches,
+.about-page .chip,
+.about-page .timeline-row .stage,
+.about-page .update,
+.about-page .modal-box {
+  font-family: Inter, Inter, "Sarabun", sans-serif;
+}
+
+/* Main English headings */
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page h4,
+.about-page .steps h4,
+.about-page .about-badge {
+  font-family: Inter, Inter, "Sarabun", sans-serif;
+}
+
+/* Hero italic word */
+.about-page .about-hero h1 em {
+  font-family: inherit;
+  color: #E05A38;
+  font-style: normal;
+  font-weight: 800;
+}
+.about-page .about-hero h1 {
+  font-family: Inter, Inter, "Sarabun", sans-serif;
+  font-weight: 800;
+}
+
+
+/* Hero */
+.about-page .about-hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.about-page .about-hero p {
+  font-family: Inter, "Sarabun", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Section descriptions */
+.about-page .about-heading p {
+  font-family: Inter, "Sarabun", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Workflow description */
+.about-page .timeline-row .desc {
+  font-family: Inter, "Sarabun", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Workflow stage */
+.about-page .timeline-row .stage {
+  font-family: Inter, Inter, "Sarabun", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Workflow branch text */
+.about-page .chip {
+  font-family: Inter, "Sarabun", sans-serif;
+  font-size: 12px;
+}
+
+/* HOW TO USE */
+.about-page .steps h4 {
+  font-family: Inter, Inter, "Sarabun", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.about-page .steps p {
+  font-family: Inter, "Sarabun", sans-serif;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* Keep data updated */
+.about-page .update h3 {
+  font-family: Inter, Inter, "Sarabun", sans-serif;
+  font-weight: 800;
+}
+
+.about-page .update p {
+  font-family: Inter, "Sarabun", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about-page .update button {
+  font-family: Inter, Inter, "Sarabun", sans-serif;
+}

@@ -1,0 +1,91 @@
+/* =========================================================
+   PROFILE MENU + AVATAR (header)
+   เมนูโปรไฟล์และไอคอน avatar บน header
+   รวมสไตล์หน้า My Profile (.pf-*) ไว้ท้ายไฟล์นี้
+   ========================================================= */
+
+.profile-menu-wrap{position:relative;display:flex;align-items:center}
+.nav-avatar{width:36px;height:36px;padding:0;border:1px solid #dfe6ef;border-radius:11px;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 2px rgba(20,37,63,.035);font-size:12px;font-weight:600;color:#59708f;transition:.18s ease}
+.nav-avatar:hover{transform:translateY(-1px);border-color:#cbd6e4}
+.profile-menu-backdrop{position:fixed;inset:0;border:0;background:transparent;z-index:49;cursor:default}
+.profile-menu{position:absolute;right:0;top:45px;width:225px;background:#fff;border:1px solid #dfe6ef;border-radius:13px;box-shadow:0 16px 38px rgba(30,47,75,.14);padding:8px;z-index:50}
+.profile-menu-user{display:flex;align-items:center;gap:10px;padding:9px 8px 11px;border-bottom:1px solid #edf1f5;margin-bottom:4px}
+.profile-menu-avatar{width:34px;height:34px;border-radius:10px;background:#f5f8fb;display:grid;place-items:center;font-size:12px;font-weight:600;color:#59708f}
+.profile-menu-user strong{display:block;color:#172238;font-size:11px;font-weight:650}
+.profile-menu-user small{display:block;color:#8a9ab0;font-size:9px;margin-top:2px}
+.profile-menu>button:not(.profile-menu-backdrop){width:100%;border:0;background:transparent;text-align:left;padding:10px 9px;border-radius:8px;color:#405674;font:500 11px Inter,Sarabun,sans-serif;cursor:pointer}
+.profile-menu>button:not(.profile-menu-backdrop):hover{background:#f5f8fb;color:#172238}
+
+@media(max-width:820px){
+  .profile-menu{right:-4px}
+  .dashboard-ref-page .nav-avatar{width:34px;height:34px}
+}
+
+/* รูป avatar บน header + เมนู: แสดงเต็มรูป ไม่ครอป */
+.nav-avatar,.profile-menu-avatar{overflow:hidden}
+.nav-avatar img,.profile-menu-avatar img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;padding:3px;border-radius:inherit}
+.profile-menu-avatar{flex:0 0 34px}
+
+/* =========================================================
+   PROFILE — หน้า My Profile (scope ด้วย .pf / prefix pf-)
+   ========================================================= */
+.pf { min-height: 100vh; background: #f6f8fb; color: #1d2a44; font-family: Inter, Sarabun, system-ui, sans-serif; }
+.pf-main { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0 56px; display: flex; flex-direction: column; gap: 16px; }
+.pf .pf-head { text-align: center; padding-bottom: 4px; }
+.pf .pf-head h1 { margin: 0; font-family: inherit; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; color: #10192b; }
+.pf .pf-head p { margin: 6px 0 0; font-size: 13.5px; color: #93a2b8; }
+.pf .pf-card { background: #fff; border: 1px solid #dfe6ef; border-radius: 14px; box-shadow: 0 1px 2px rgba(20,37,63,.035); padding: 24px; }
+.pf .pf-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 32px 24px; }
+.pf .pf-avatar-large { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; padding: 12px; background: #f8fafc; border: 1.5px dashed #cbd5e1; color: #59708f; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.pf .pf-hero h2 { margin: 6px 0 0; font-family: inherit; font-size: 20px; font-weight: 700; letter-spacing: -.01em; color: #10192b; }
+.pf .pf-role { display: inline-flex; padding: 4px 12px; border-radius: 99px; background: #fff2ee; color: #c8401c; font-size: 12px; font-weight: 600; }
+.pf .pf-title { margin: 0; font-family: inherit; font-size: 15px; font-weight: 700; color: #10192b; }
+.pf .pf-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.pf .pf-note { margin: 4px 0 0; font-size: 12.5px; color: #93a2b8; }
+.pf .pf-saved { padding: 3px 10px; border-radius: 99px; background: #edf9f2; color: #0b9a67; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.pf .pf-info { margin: 14px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.pf .pf-info div { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid #edf1f5; min-width: 0; }
+.pf .pf-info dt { font-size: 11.5px; color: #93a2b8; }
+.pf .pf-info dd { margin: 0; font-size: 14px; font-weight: 600; color: #10192b; overflow-wrap: anywhere; }
+.pf .pf-avatar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.pf .pf-avatar-opt { aspect-ratio: 1; display: grid; place-items: center; padding: 10px; border: 1.5px dashed #cbd5e1; border-radius: 14px; background: #f8fafc; color: #59708f; font-size: 12.5px; font-weight: 600; line-height: 1.3; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.pf .pf-avatar-opt:hover { border-color: #93a2b8; background: #fff; }
+.pf .pf-avatar-opt.pf-on { border: 2px solid #f4512a; background: #fff2ee; color: #c8401c; }
+.pf .pf-avatar-opt:focus-visible { outline: 2px solid #f4512a; outline-offset: 2px; }
+@media (max-width: 520px) { .pf .pf-info { grid-template-columns: 1fr; } .pf-main { padding-top: 20px; } }
+
+/* รูป avatar: แสดงเต็มรูป ไม่ครอป */
+.pf .pf-avatar-large,.pf .pf-avatar-opt{padding:0;overflow:hidden;border-style:solid;background:#f8fafc}
+.pf .pf-avatar-large img,.pf .pf-avatar-opt img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;padding:8px;border-radius:inherit}
+.pf .pf-avatar-opt.pf-on{background:#fff2ee}
+
+/* ===== แก้ขนาดรูป avatar (เฉพาะ 3 จุด) ===== */
+
+/* 1) ไอคอนมุมขวาบน */
+.nav-avatar { overflow: hidden !important; padding: 0 !important; }
+.nav-avatar img {
+  display: block !important;
+  width: 100% !important; height: 100% !important;
+  max-width: 100% !important; max-height: 100% !important;
+  object-fit: contain !important; padding: 3px !important;
+}
+
+/* 2) รูปในเมนูที่เด้งลงมา */
+.profile-menu-avatar { overflow: hidden !important; flex: 0 0 34px !important; }
+.profile-menu-avatar img {
+  display: block !important;
+  width: 100% !important; height: 100% !important;
+  max-width: 100% !important; max-height: 100% !important;
+  object-fit: contain !important; padding: 3px !important;
+}
+
+/* 3) รูปใหญ่ในหน้า My Profile + รูปในตัวเลือก */
+.pf .pf-avatar-large, .pf .pf-avatar-opt {
+  padding: 0 !important; overflow: hidden !important; border-style: solid !important;
+}
+.pf .pf-avatar-large img, .pf .pf-avatar-opt img {
+  display: block !important;
+  width: 100% !important; height: 100% !important;
+  max-width: 100% !important; max-height: 100% !important;
+  object-fit: contain !important; padding: 8px !important;
+}
