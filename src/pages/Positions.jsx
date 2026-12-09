@@ -11,13 +11,13 @@ const token = () => localStorage.getItem('recruithub_token');
 const fmt = n => Number(n).toLocaleString('en-US');
 const salaryText = ({ salary_min: a, salary_max: b }) =>
   a && b ? `${fmt(a)} – ${fmt(b)} THB` : a || b ? `${fmt(a || b)} THB` : '—';
-const EMPTY = { position: '', company: '', department: '', location: '', employment_type: '', salary_min: '', salary_max: '', summary: '', responsibilities: '', qualifications: '', skills: '' };
+const EMPTY = { position: '', company: '', department: '', location: '', employment_type: '', salary_min: '', salary_max: '', summary: '', responsibilities: '', qualifications: '', skills: '', benefits: '', interview_questions: '' };
 
 const List = ({ title, items, intro }) => (
   <div className="pos-block">
-    <h3>{title}</h3>
+    {title && <h3>{title}</h3>}
     {intro && <p>{intro}</p>}
-    {items.length ? <ul>{items.map(i => <li key={i}>{i}</li>)}</ul> : <p className="pos-empty">No details yet.</p>}
+    {items.length ? <ul>{items.map(i => <li key={i}>{i}</li>)}</ul> : <p className="pos-empty">ยังไม่มีข้อมูล</p>}
   </div>
 );
 
@@ -39,9 +39,10 @@ function PositionForm({ initial, isNew, saving, onSave, onCancel }) {
           {field('location', 'Location')}{field('employment_type', 'Employment Type')}
           {field('salary_min', 'Salary min (THB)', { type: 'number', min: 0 })}{field('salary_max', 'Salary max (THB)', { type: 'number', min: 0 })}
           {field('summary', 'Summary', { area: true, rows: 2, wide: true })}
-          {field('responsibilities', 'Responsibilities (one per line)', { area: true, wide: true })}
-          {field('qualifications', 'Qualifications (one per line)', { area: true, wide: true })}
-          {field('skills', 'Required skills (comma separated)', { wide: true })}
+          {field('responsibilities', 'รายละเอียดงาน / JD (หนึ่งข้อต่อบรรทัด)', { area: true, wide: true, rows: 4 })}
+          {field('qualifications', 'คุณสมบัติ (หนึ่งข้อต่อบรรทัด)', { area: true, wide: true, rows: 4 })}
+          {field('benefits', 'สวัสดิการ (หนึ่งข้อต่อบรรทัด)', { area: true, wide: true, rows: 4 })}
+          {field('interview_questions', 'แนวคำถามสัมภาษณ์ (หนึ่งข้อต่อบรรทัด)', { area: true, wide: true, rows: 4 })}
         </div>
         <div className="pos-actions">
           <button type="button" className="pos-btn" onClick={onCancel}>Cancel</button>
@@ -91,7 +92,8 @@ export default function Positions() {
   const openForm = (isNew) => setForm({
     isNew,
     data: isNew ? EMPTY : { ...EMPTY, ...p, salary_min: p.salary_min ?? '', salary_max: p.salary_max ?? '',
-      responsibilities: p.responsibilities.join('\n'), qualifications: p.qualifications.join('\n'), skills: p.skills.join(', ') },
+      responsibilities: p.responsibilities.join('\n'), qualifications: p.qualifications.join('\n'), skills: p.skills.join(', '),
+      benefits: (p.benefits || []).join('\n'), interview_questions: (p.interview_questions || []).join('\n') },
   });
   const toggleStatus = () => confirm(open ? `Close "${p.position}"?` : `Reopen "${p.position}"?`) &&
     save({ position: p.position, status: open ? 'CLOSED' : 'OPEN' });
@@ -138,16 +140,20 @@ export default function Positions() {
             </div>
             <div className="pos-status"><small>Hiring Status</small><strong><i className={open ? 'open' : ''} />{open ? 'Open' : 'Closed'}</strong></div>
 
-            <h2 className="pos-kicker pos-sep">Job Description</h2>
-            <div className="pos-cols">
-              <List title="Responsibilities" intro={p.summary} items={p.responsibilities} />
-              <List title="Qualifications" items={p.qualifications} />
+            <h2 className="pos-kicker pos-sep">รายละเอียดงาน / JD</h2>
+            <div className="pos-block">
+              {p.summary && <p>{p.summary}</p>}
+              {p.responsibilities.length ? <ul>{p.responsibilities.map(i => <li key={i}>{i}</li>)}</ul> : !p.summary && <p className="pos-empty">ยังไม่มีข้อมูล</p>}
             </div>
 
-            <h3 className="pos-skills-title">Required Skills</h3>
-            <div className="pos-skills">
-              {p.skills.length ? p.skills.map(s => <span key={s}>{s}</span>) : <span className="pos-empty">—</span>}
-            </div>
+            <h2 className="pos-kicker pos-sep">คุณสมบัติ</h2>
+            <List title="" items={p.qualifications} />
+
+            <h2 className="pos-kicker pos-sep">สวัสดิการ</h2>
+            <List title="" items={p.benefits || []} />
+
+            <h2 className="pos-kicker pos-sep">แนวคำถามสัมภาษณ์</h2>
+            <List title="" items={p.interview_questions || []} />
 
             {canEdit && (
               <div className="pos-actions">

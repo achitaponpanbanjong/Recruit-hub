@@ -28,7 +28,7 @@
 .pos-stat strong, .pos-status strong { font-size: 16px; font-weight: 700; color: #1e293b; }
 .pos-status { margin-top: 16px; padding: 18px 22px; border: 1px solid #f1f5f9; border-radius: 16px; background: rgba(248,250,252,.5); }
 .pos-status strong { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
-.pos-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.pos-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
 .pos-block h3 { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: #0f172a; }
 .pos-block p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; color: #64748b; }
 .pos-block ul { margin: 0; padding-left: 18px; display: grid; gap: 10px; font-size: 14px; color: #334155; }
