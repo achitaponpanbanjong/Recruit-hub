@@ -280,7 +280,7 @@ export default function HelpSupport() {
           </div>
           <div className="hs-hero-img">
             <div className="hs-live"><i />Live Support Active</div>
-            <img src="/HELP & SUPPORT.png" alt="Help and Support" />
+            <img src="/HELP & SUPPORT.jpg" alt="Help and Support" />
           </div>
         </section>
 

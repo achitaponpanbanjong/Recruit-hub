@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getAvatar } from './AvatarPicker';
 import NotificationBell from './NotificationBell';
@@ -123,6 +123,8 @@ export default function WorkspaceNav({
 }) {
   const { logout, user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const [profileOpen, setProfileOpen] = useState(false);
   const [dateOpen, setDateOpen] = useState(false);
@@ -135,6 +137,22 @@ export default function WorkspaceNav({
     setDraftFrom(dashboardFilters?.date_from || '');
     setDraftTo(dashboardFilters?.date_to || '');
   }, [dashboardFilters?.date_from, dashboardFilters?.date_to]);
+
+  // เมนูมือถือ: ปิดเมื่อเปลี่ยนหน้า / กด Esc / ขยายจอกลับเป็นคอม
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onResize = () => { if (window.innerWidth > 1050) setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    document.body.classList.add('menu-open');
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+      document.body.classList.remove('menu-open');
+    };
+  }, [menuOpen]);
 
   const username = user?.username || 'user';
   const avatar = getAvatar(username);
@@ -189,6 +207,11 @@ export default function WorkspaceNav({
 
   return (
     <header className="dash-nav">
+
+      {/* มือถือ/แท็บเล็ตเล็ก — ปุ่มเมนู (ซ่อนบนจอกว้าง) */}
+      <button type="button" className={`dash-burger ${menuOpen ? 'open' : ''}`} aria-label="เมนู" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
+        <span /><span /><span />
+      </button>
 
       {/* LEFT — BRAND: same on every page */}
       <NavLink to="/dashboard" className="dash-brand" aria-label="RecruitHUB">
@@ -328,6 +351,50 @@ export default function WorkspaceNav({
         </div>
 
       </div>
+
+      {menuOpen && (
+        <>
+          <button type="button" className="dash-mobile-backdrop" aria-label="ปิดเมนู" onClick={() => setMenuOpen(false)} />
+          <div className="dash-mobile-menu" role="dialog" aria-label="เมนูนำทาง">
+            <nav className="dmm-links" aria-label="Mobile navigation">
+              {links.map(([label, path]) => (
+                <NavLink key={path} to={path} className={({ isActive }) => (isActive ? 'active' : '')} onClick={() => setMenuOpen(false)}>{label}</NavLink>
+              ))}
+              <NavLink to="/help" className={({ isActive }) => (isActive ? 'active' : '')} onClick={() => setMenuOpen(false)}>Help &amp; Support</NavLink>
+            </nav>
+
+            {hasDashboardFilters && (
+              <div className="dmm-filters">
+                <div className="dmm-title">ตัวกรอง</div>
+                <div className="dash-presets">
+                  {DATE_PRESETS.map(([name, get]) => (
+                    <button type="button" key={name} onClick={() => { const [f, t] = get(); applyRange(f, t); }}>{name}</button>
+                  ))}
+                </div>
+                <div className="dmm-dates">
+                  <label><span>From</span><input type="date" value={draftFrom} max={draftTo || undefined} onChange={(e) => setDraftFrom(e.target.value)} /></label>
+                  <label><span>To</span><input type="date" value={draftTo} min={draftFrom || undefined} onChange={(e) => setDraftTo(e.target.value)} /></label>
+                </div>
+                {rangeInvalid && <div className="dash-filter-hint">เลือกวันที่ให้ครบ และวันที่เริ่มต้องไม่เกินวันที่สิ้นสุด</div>}
+                <button type="button" className="dash-filter-apply" onClick={applyDateRange} disabled={rangeInvalid}>Apply ช่วงเวลา</button>
+                <label className="dmm-select"><span>Recruiter</span>
+                  <select value={dashboardFilters?.recruiter || ''} onChange={(e) => { selectRecruiter(e.target.value); }}>
+                    <option value="">All RC</option>
+                    {recruiters.map((o) => <option key={o} value={o}>{o}</option>)}
+                  </select>
+                </label>
+                <label className="dmm-select"><span>Position</span>
+                  <select value={dashboardFilters?.position || ''} onChange={(e) => { selectPosition(e.target.value); }}>
+                    <option value="">All Position</option>
+                    {positions.map((o) => <option key={o} value={o}>{o}</option>)}
+                  </select>
+                </label>
+                {anyChanged && <button type="button" className="dmm-reset" onClick={resetFilters}>ล้างตัวกรอง</button>}
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </header>
   );
 }

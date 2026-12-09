@@ -37,3 +37,6 @@
 @import './styles/15-reports.css';
 @import './styles/16-candidates.css';
 @import './styles/17-typography.css';
+
+/* Responsive ทั้งระบบ — ต้องอยู่ท้ายสุด */
+@import './styles/18-responsive.css';
