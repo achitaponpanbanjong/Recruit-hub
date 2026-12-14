@@ -3,6 +3,7 @@ import WorkspaceNav from '../components/WorkspaceNav';
 import { useAuth } from '../context/AuthContext';
 import { cacheFresh, cacheGet } from '../services/dataCache';
 import LoadingBanner from '../components/LoadingBanner';
+import { api } from '../services/api';
 import {
   PRIORITIES, STATUSES, TYPES, Stepper, TicketModal, AnnounceModal, AnnouncementView,
   createTicket, fmtDateTime, isSuper, listAnnouncements, listTickets, statusTh,
@@ -40,6 +41,48 @@ function RequestModal({ type, user, onClose, onCreated }) {
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState('');
   const isGroup = type === 'group';
+  const OTHER = '__other__';
+  const [groupMap, setGroupMap] = useState({});   // { กลุ่มงาน: [ตำแหน่ง] } จากชีต Ref
+  const [optLoading, setOptLoading] = useState(isGroup);
+  const [jgSel, setJgSel] = useState('');
+  const [posSel, setPosSel] = useState('');
+  useEffect(() => {
+    if (!isGroup) return undefined;
+    let alive = true;
+    (async () => {
+      try {
+        const tk = (() => { try { return localStorage.getItem('recruithub_token'); } catch { return null; } })();
+        const res = await api('candidate_options', { token: tk });
+        const o = res && res.success ? res.options || {} : {};
+        const m = {};
+        if (Array.isArray(o.ref) && o.ref.length) {
+          o.ref.forEach((r) => { if (!r.job_group) return; (m[r.job_group] = m[r.job_group] || []); if (r.position_name && !m[r.job_group].includes(r.position_name)) m[r.job_group].push(r.position_name); });
+        } else if (o.groups) {
+          Object.keys(o.groups).forEach((g) => { m[g] = [...(o.groups[g] || [])]; });
+        }
+        if (alive) setGroupMap(m);
+      } catch (_) { /* ไม่มีตัวเลือก → ใช้ช่องกรอกเองได้ */ }
+      if (alive) setOptLoading(false);
+    })();
+    return () => { alive = false; };
+  }, [isGroup]);
+  const groupList = useMemo(() => Object.keys(groupMap).sort((a, b) => a.localeCompare(b, 'th')), [groupMap]);
+  const posList = useMemo(() => (jgSel && jgSel !== OTHER ? [...(groupMap[jgSel] || [])].sort((a, b) => a.localeCompare(b, 'th')) : []), [groupMap, jgSel]);
+  const pickGroup = (e) => {
+    const v = e.target.value;
+    setJgSel(v); setPosSel('');
+    setF((p) => ({ ...p, job_group: v === OTHER ? '' : v, position: '' }));
+    setErrs((p) => ({ ...p, job_group: '', position: '' }));
+  };
+  const pickPos = (e) => {
+    const v = e.target.value;
+    setPosSel(v);
+    setF((p) => ({ ...p, position: v === OTHER ? '' : v }));
+    setErrs((p) => ({ ...p, position: '' }));
+  };
+  const hasOpts = groupList.length > 0;
+  const groupFree = !hasOpts || jgSel === OTHER;                 // กรอกกลุ่มงานเอง
+  const posFree = !hasOpts || jgSel === OTHER || posSel === OTHER; // กรอกตำแหน่งเอง
   const set = (k) => (e) => { setF((p) => ({ ...p, [k]: e.target.value })); setErrs((p) => ({ ...p, [k]: '' })); };
 
   useEffect(() => {
@@ -89,8 +132,32 @@ function RequestModal({ type, user, onClose, onCreated }) {
           <div className="hs-grid">
             {isGroup ? (
               <>
-                <Field label="กลุ่มงาน (Job Group)" required error={errs.job_group}><input value={f.job_group} onChange={set('job_group')} placeholder="เช่น Sales" /></Field>
-                <Field label="ตำแหน่งงาน (Position)" required error={errs.position}><input value={f.position} onChange={set('position')} placeholder="เช่น Manager" /></Field>
+                <Field label="กลุ่มงาน (Job Group)" required error={errs.job_group}>
+                  <>
+                    {hasOpts && (
+                      <select value={jgSel} onChange={pickGroup}>
+                        <option value="">{optLoading ? 'กำลังโหลด…' : '— เลือกกลุ่มงาน —'}</option>
+                        {groupList.map((g) => <option key={g} value={g}>{g}</option>)}
+                        <option value={OTHER}>อื่นๆ (กรอกเอง)</option>
+                      </select>
+                    )}
+                    {groupFree && <input style={hasOpts ? { marginTop: 8 } : undefined} value={f.job_group} onChange={set('job_group')} placeholder="เช่น Sales" />}
+                  </>
+                </Field>
+                <Field label="ตำแหน่งงาน (Position)" required error={errs.position}>
+                  <>
+                    {hasOpts && jgSel && jgSel !== OTHER && (
+                      <select value={posSel} onChange={pickPos}>
+                        <option value="">— เลือกตำแหน่งงาน —</option>
+                        {posList.map((x) => <option key={x} value={x}>{x}</option>)}
+                        <option value={OTHER}>อื่นๆ (เพิ่มตำแหน่งใหม่)</option>
+                      </select>
+                    )}
+                    {hasOpts && !jgSel && <select disabled><option>เลือกกลุ่มงานก่อน</option></select>}
+                    {jgSel && posFree && <input style={hasOpts && jgSel !== OTHER ? { marginTop: 8 } : undefined} value={f.position} onChange={set('position')} placeholder="เช่น Manager" />}
+                    {!hasOpts && <input value={f.position} onChange={set('position')} placeholder="เช่น Manager" />}
+                  </>
+                </Field>
                 <Field label="โซนพื้นที่ (Zone)" required error={errs.zone}><input value={f.zone} onChange={set('zone')} placeholder="เช่น กทม." /></Field>
                 <Field label="สาขา (Branch Name)" required error={errs.branch}><input value={f.branch} onChange={set('branch')} placeholder="เช่น สยาม" /></Field>
                 <Field label="รหัสสาขา (Store Code)" hint="ไม่บังคับ"><input value={f.store_code} onChange={set('store_code')} placeholder="เช่น BR-101" /></Field>
