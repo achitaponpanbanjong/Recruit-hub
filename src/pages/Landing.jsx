@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-const VIDEO_URL = '/videos/Snow.mp4';
+const VIDEO_URL = '/videos/santa.mp4';
 export default function Landing() {
   const navigate = useNavigate();
   return <main className="page" id="top">
